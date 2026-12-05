@@ -56,10 +56,11 @@ indefinitely; pathfinder reached 93 branches and $79.60 of an $81.78 invoice tha
 workflow distinguishes three states: no `NEON_PROJECT_ID` variable means the repo is not a Neon
 project and every job skips, `NEON_PROJECT_ID` without the `NEON_API_KEY` secret fails with exit
 78 because a half-configured reaper deletes nothing while appearing healthy, and both present
-reaps. It runs on `pull_request_target` rather than `pull_request` because a Dependabot-authored
-`pull_request` run reads only Dependabot secrets and would resolve `NEON_API_KEY` to an empty
-string, silently reaping nothing on a large share of pull requests; it never checks out or
-executes pull request code, and the head ref reaches the shell only through `env:`. It gates
+reaps. It runs on `delete` of a branch rather than a pull request event: GitHub has blocked
+`pull_request_target` on public repositories by default since 2026-12-02, and a
+Dependabot-authored `pull_request` run reads only Dependabot secrets. A branch Dependabot deletes
+itself is skipped with a notice and left to the weekly sweep. It never checks out or executes
+pull request code, and the branch name reaches the shell only through `env:`. It gates
 nothing and is never a required check.
 
 Every third-party `uses:` in these workflows is pinned to a full commit SHA and carries a trailing comment naming an immutable tag that SHA actually carries — `# v7.0.1`, never a floating major (`# v7`). The comment is the only readable version signal when a Dependabot bump rewrites forty hex characters, and a major alias goes stale in place the moment upstream re-points it. The fleet conformance checker resolves every pin and fails the comment that disagrees.
