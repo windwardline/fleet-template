@@ -84,5 +84,5 @@ gate list that was never runnable.
 
 ```fleet-gates
 gate: if [ -f index.html ]; then npx --yes html-validate@9 index.html; else echo "No index.html in this repo yet; this gate activates when one exists."; fi
-gate: node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
+gate: jq -se 'length == 1 and (.[0] | type) == "object"' vercel.json
 ```
