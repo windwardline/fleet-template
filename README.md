@@ -19,7 +19,7 @@ write the real ordered CI gates, configure the matching Dependabot and security
 jobs, install auto-merge and the exact branch ruleset, propagate the required
 credentials, and verify the result against live GitHub state. This template
 itself already carries auto-merge, its credential pair, and required checks for
-`verify`, `Semgrep CE`, and `Secret scan`.
+`verify`, `Semgrep CE`, `Secret scan`, and `Review finished`.
 
 Before first release, the generated repository must pass the fleet conformance
 checker. App-class repositories also need the live dependency and production
