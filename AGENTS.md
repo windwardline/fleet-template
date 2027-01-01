@@ -35,6 +35,13 @@ Account-wide suppression, domain and bounce health is swept weekly by
 `ops/resend-health.py`; that sweep is the fleet's mechanism and this repo does
 not reimplement it.
 
+**Contact is decided, not a TODO.** One address per surface, set by the owner
+(`FLEET.md`, "Contact addresses"). A product shows `help@windwardline.com` where a
+visitor can find it, with a subject that names the app, as `[{{NAME}}] Help`, and
+sets the same address as Reply-To on every email it sends. `login@` only sends
+sign-in email and is never shown. Once `SECURITY.md` names a production origin, the
+fleet conformance checker fails a repository that shows no contact.
+
 ## Commands
 
 TODO(exact dev/test/lint/typecheck/build commands)
